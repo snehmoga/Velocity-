@@ -110,8 +110,8 @@ export default function CarScene({ color = '#d9dde2', onReady }) {
     const mount = mountRef.current;
     if (!mount) return;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#f5f5f7');
-    scene.fog = new THREE.Fog('#f5f5f7', 10, 24);
+    scene.background = new THREE.Color('#080a0e');
+    scene.fog = new THREE.Fog('#080a0e', 10, 24);
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
     camera.position.set(6.6, 3.4, 7.2);
@@ -124,17 +124,17 @@ export default function CarScene({ color = '#d9dde2', onReady }) {
     renderer.toneMappingExposure = 1.15;
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xc8d0d8, 2.0));
-    const key = new THREE.DirectionalLight(0xffffff, 3.2);
+    scene.add(new THREE.HemisphereLight(0xdce8f7, 0x18202b, 1.65));
+    const key = new THREE.DirectionalLight(0xe8f0ff, 3.4);
     key.position.set(4, 8, 5);
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0xd9e8ff, 2.1);
+    const rim = new THREE.DirectionalLight(0x6f9dce, 3.0);
     rim.position.set(-5, 4, -4);
     scene.add(rim);
 
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(200, 200),
-      new THREE.MeshStandardMaterial({ color: 0xf5f5f7, roughness: 0.92 })
+      new THREE.MeshStandardMaterial({ color: 0x10151d, roughness: 0.82 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.02;
@@ -142,7 +142,7 @@ export default function CarScene({ color = '#d9dde2', onReady }) {
 
     const shadow = new THREE.Mesh(
       new THREE.CircleGeometry(2.8, 64),
-      new THREE.MeshBasicMaterial({ color: 0x9ca3ad, transparent: true, opacity: 0.13 })
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.34 })
     );
     shadow.rotation.x = -Math.PI / 2;
     shadow.scale.set(1.5, 0.52, 1);
