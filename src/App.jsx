@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ArrowUpRight, RotateCcw, Play, Menu, X } from 'lucide-react';
 import CarScene from './CarScene.jsx';
